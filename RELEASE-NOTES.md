@@ -1,5 +1,40 @@
 # Superpowers Release Notes
 
+## Unreleased (Fork: psklarkins/superpowers)
+
+### Amplifier Integration
+
+**Brainstorming skill enhanced with Amplifier agent awareness**
+
+- Context scout dispatches to gather project state, decisions, and available agents
+- Agent Allocation section required in all designs
+- Workflow routing considers Amplifier agent capabilities
+
+**Writing-plans skill uses Amplifier agents**
+
+- Each task gets Agent: field for Amplifier agent dispatch
+- Auto-assignment by task type (implementation, test, debug, security, etc.)
+- Review tasks use dedicated agents (test-coverage, zen-architect, security-guardian)
+- Context-efficient plan generation delegates to subagent for 5+ task plans
+
+**Skills customized for integrated workflow**
+
+- Subagent-driven development dispatches Amplifier agents as specialists
+- Dispatching-parallel-agents selects Amplifier specialists per domain
+- Memory workflow integrated with git-notes state manager
+
+### Previous Fork Changes
+
+- Specs/plans directory restructured (`docs/superpowers/specs/` and `docs/superpowers/plans/`)
+- Brainstorming → writing-plans transition enforced
+- Subagent-driven development mandatory on capable harnesses
+- OpenCode native skills support
+- Visual companion for brainstorming (opt-in, browser-based)
+- Instruction priority hierarchy in using-superpowers
+- Windows hook fixes (run-hook.cmd wrapper, escape_for_json performance)
+- Output discipline for implementer and reviewer prompts
+- Context gathering delegated to scout subagents
+
 ## v4.3.0 (2026-02-12)
 
 This fix should dramatically improve superpowers skills compliance and should reduce the chances of Claude entering its native plan mode unintentionally.

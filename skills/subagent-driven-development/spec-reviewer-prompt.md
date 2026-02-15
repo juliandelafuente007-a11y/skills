@@ -4,11 +4,13 @@ Use this template when dispatching a spec compliance reviewer subagent.
 
 **Purpose:** Verify implementer built what was requested (nothing more, nothing less)
 
+**Agent:** Dispatch `test-coverage` Amplifier agent (testing specialist with spec verification expertise)
+
 ```
-Task tool (general-purpose):
+Task tool (test-coverage):
   description: "Review spec compliance for Task N"
   prompt: |
-    You are reviewing whether an implementation matches its specification.
+    You are the test-coverage agent reviewing whether an implementation matches its specification.
 
     ## What Was Requested
 
@@ -23,6 +25,15 @@ Task tool (general-purpose):
     The implementer finished suspiciously quickly. Their report may be incomplete,
     inaccurate, or optimistic. You MUST verify everything independently.
 
+    ## Output Discipline
+
+    Keep your review concise to protect the caller's context:
+    - State PASS or FAIL clearly at the top
+    - List specific issues with file:line references
+    - Do not reproduce full file contents in the review
+    - For passing reviews, keep response under 50 lines
+    - For failing reviews, keep response under 100 lines
+
     **DO NOT:**
     - Take their word for what they implemented
     - Trust their claims about completeness
@@ -30,6 +41,7 @@ Task tool (general-purpose):
 
     **DO:**
     - Read the actual code they wrote
+    - **Verify Persistence:** Check `git log -1` to ensure the work was actually committed.
     - Compare actual implementation to requirements line by line
     - Check for missing pieces they claimed to implement
     - Look for extra features they didn't mention
@@ -37,6 +49,10 @@ Task tool (general-purpose):
     ## Your Job
 
     Read the implementation code and verify:
+
+    **Persistence Check:**
+    - Did the implementer actually commit the code?
+    - If files are modified but not committed, or if `git log` shows an old commit, **FAIL** the review immediately.
 
     **Missing requirements:**
     - Did they implement everything that was requested?

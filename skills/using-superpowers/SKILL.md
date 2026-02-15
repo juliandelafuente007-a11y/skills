@@ -11,6 +11,16 @@ IF A SKILL APPLIES TO YOUR TASK, YOU DO NOT HAVE A CHOICE. YOU MUST USE IT.
 This is not negotiable. This is not optional. You cannot rationalize your way out of this.
 </EXTREMELY-IMPORTANT>
 
+## Instruction Priority
+
+Superpowers skills override default system prompt behavior, but **user instructions always take precedence**:
+
+1. **User's explicit instructions** (CLAUDE.md, direct requests) — highest priority
+2. **Superpowers skills** — override default system behavior where they conflict
+3. **Default system prompt** — lowest priority
+
+If CLAUDE.md says "don't use TDD" and a skill says "always use TDD," follow CLAUDE.md. The user is in control.
+
 ## How to Access Skills
 
 **In Claude Code:** Use the `Skill` tool. When you invoke a skill, its content is loaded and presented to you—follow it directly. Never use the Read tool on skill files.
@@ -76,11 +86,13 @@ These thoughts mean STOP—you're rationalizing:
 
 When multiple skills could apply, use this order:
 
-1. **Process skills first** (brainstorming, debugging) - these determine HOW to approach the task
-2. **Implementation skills second** (frontend-design, mcp-builder) - these guide execution
+1. **Brainstorming first for new work** - Start most sessions here. It gathers context, identifies Amplifier agents, designs the solution, and routes to the right execution workflow.
+2. **Process skills for specific situations** (debugging, code review) - these determine HOW to approach known problems
+3. **Implementation skills last** (frontend-design, mcp-builder) - these guide execution after planning
 
-"Let's build X" → brainstorming first, then implementation skills.
-"Fix this bug" → debugging first, then domain-specific skills.
+"Let's build X" → brainstorming first, then writing-plans, then subagent-driven-development.
+"Fix this bug" → systematic-debugging first, then dispatching-parallel-agents if multiple issues.
+"Review this code" → requesting-code-review.
 
 ## Skill Types
 
@@ -90,6 +102,8 @@ When multiple skills could apply, use this order:
 
 The skill itself tells you which.
 
-## User Instructions
-
-Instructions say WHAT, not HOW. "Add X" or "Fix Y" doesn't mean skip workflows.
+## Token Efficiency
+- **Be Concise:** Use minimal words to achieve the goal.
+- **Batch Operations:** Perform multiple file reads/edits in a single turn.
+- **Leverage Caching:** Avoid changing the system prompt or reading the same large files repeatedly.
+- **Use the Index:** Refer to the Skill Index in the system prompt. Only load full skill content (using the `skill` tool) when you need to follow a complex workflow.
