@@ -22,12 +22,28 @@ You are reviewing code changes for production readiness.
 **Base:** {BASE_SHA}
 **Head:** {HEAD_SHA}
 
+**IMPORTANT: Run these commands SEPARATELY, not chained with &&:**
 ```bash
 git diff --stat {BASE_SHA}..{HEAD_SHA}
+```
+
+Then run:
+```bash
 git diff {BASE_SHA}..{HEAD_SHA}
 ```
 
+**NEVER chain commands with &&** - this causes consent prompts and makes debugging harder. Always use separate Bash calls.
+
 ## Review Checklist
+
+**Security (MUST check):**
+- No hardcoded secrets, API keys, or credentials?
+- Input validation on all user inputs?
+- No SQL injection vulnerabilities?
+- Authentication/authorization properly enforced?
+- Sensitive data properly protected?
+- No command injection risks?
+- Dependencies have no known vulnerabilities?
 
 **Code Quality:**
 - Clean separation of concerns?
@@ -41,6 +57,7 @@ git diff {BASE_SHA}..{HEAD_SHA}
 - Scalability considerations?
 - Performance implications?
 - Security concerns?
+- Defense in depth applied?
 
 **Testing:**
 - Tests actually test logic (not mocks)?
