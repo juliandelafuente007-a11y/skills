@@ -15,7 +15,13 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 
 **Context:** This should be run in a dedicated worktree (created by brainstorming skill).
 
-**Save plans to:** `docs/plans/YYYY-MM-DD-<feature-name>.md`
+**Save plans to:** `docs/plans/<project>/YYYY-MM-DD-plan.md`
+
+- `<project>` is a kebab-case name inferred from the feature (e.g., `auth-system`, `dashboard-redesign`)
+- Create the project directory if it doesn't exist
+- If a design doc already exists in a project folder (from brainstorming), use that same folder
+- Example: feature "auth system" → `docs/plans/auth-system/2026-02-10-plan.md`
+- Do NOT save directly to `docs/plans/` — always use a project subdirectory
 
 ## Bite-Sized Task Granularity
 
@@ -98,7 +104,11 @@ git commit -m "feat: add specific feature"
 
 After saving the plan, offer execution choice:
 
-**"Plan complete and saved to `docs/plans/<filename>.md`. Two execution options:**
+**"Plan complete and saved to `docs/plans/<project>/<filename>.md`.**
+
+**For complex or high-risk plans:** Consider reviewing first with `superpowers:reviewing-plans` in a fresh session to catch naming mismatches, wrong paths, and structural issues before execution.
+
+**Execution options:**
 
 **1. Subagent-Driven (this session)** - I dispatch fresh subagent per task, review between tasks, fast iteration
 
